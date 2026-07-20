@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universal Dental Clinic | Miami, FL</title>
+<meta name="description" content="Universal Dental Clinic — atención dental general y familiar en 432 NW 12th Ave, Miami. Bilingüe, español e inglés. Agenda tu cita hoy.">
+
+<!--
+  ============================================================
+  MOCKUP DE OUTREACH — Universal Dental Clinic (432 NW 12th Ave, Miami FL 33125)
+  Dirección de diseño elegida: B — CLÍNICO MODERNO
+  (lead sin tratamiento ancla declarado, práctica general de barrio,
+  bilingüe, sin Instagram, Facebook inactivo → perfil "default a B"
+  del brief, evitando repetir Dirección C usada en builds recientes)
+
+  Tipo de hero elegido: (iii) Composición en capas / asimétrica
+  (imágenes superpuestas + card flotante) — no repetido de los últimos
+  2 builds (que usaron tipo iv full-bleed) ni del build C anterior
+  (layered-composition ya usado, pero bajo dirección C, no B).
+
+  Secciones y orden (8 de la biblioteca, silueta asimétrica):
+  1. Header fijo dinámico
+  2. Hero (capas + card flotante, SIN mostrar rating agregado —
+     dato real es 3.0/5 y por regla nunca se expone una debilidad cruda)
+  3. Banda de confianza (idiomas, ubicación, +24 pacientes atendidos
+     como conteo real, sin estrellas)
+  4. Servicios con selector interactivo "¿Qué te trae hoy?" — SECCIÓN FIRMA
+     (filtro clickeable que resalta tarjetas de servicio; distinta a
+     journey numerado / slider antes-después / cards familiares usadas
+     en builds previos)
+  5. Sobre el equipo (Dr. M. Beydoun + Dr. Y. Fleitas Perdomo, bio editorial asimétrica)
+  6. Galería (placeholders marcados, incluye pieza gráfica "diente técnico"
+     como acento visual de marca — reemplazar por casos reales)
+  7. FAQ honesto (acordeón)
+  8. Ubicación y horarios (mapa embed + datos reales)
+  + CTA final full-width + footer + barra CTA sticky mobile
+
+  Ángulo de personalización (sutil, nunca literal): copy alrededor de
+  "un nuevo comienzo para tu sonrisa" — sin mencionar el sitio viejo
+  ni exponer la nota interna de la base de leads.
+
+  Placeholders de producción marcados con <!-- REEMPLAZAR / PRODUCCIÓN -->
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#f5f9fa;
+    --surface:#ffffff;
+    --ink:#0d2b2e;
+    --muted:#5b7377;
+    --primary:#0f6e6a;
+    --primary-dark:#0a4f4c;
+    --accent:#ff6b52;
+    --accent-soft:#ffe3db;
+    --line:#e1ebea;
+    --mint:#eaf6f2;
+    --radius:18px;
+    --radius-sm:10px;
+    --shadow-sm: 0 2px 8px rgba(13,43,46,.06);
+    --shadow-md: 0 12px 32px rgba(13,43,46,.10);
+    --shadow-lg: 0 24px 60px rgba(13,43,46,.16);
+    --maxw:1200px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  h1,h2,h3,h4{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;letter-spacing:-0.02em;margin:0;color:var(--ink);}
+  p{margin:0;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  section{padding:clamp(56px,9vw,120px) 0;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--primary);margin-bottom:14px;
+  }
+  .eyebrow::before{content:'';width:22px;height:2px;background:var(--accent);border-radius:2px;}
+  h2.h-title{font-size:clamp(28px,4vw,44px);line-height:1.08;}
+  .lead-text{font-size:clamp(16px,1.6vw,18.5px);color:var(--muted);max-width:60ch;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;
+    padding:15px 26px;border-radius:100px;border:2px solid transparent;
+    cursor:pointer;text-decoration:none;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(255,107,82,.35);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(255,107,82,.45);}
+  .btn-outline{background:transparent;border-color:rgba(13,43,46,.18);color:var(--ink);}
+  .btn-outline:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px);}
+  .btn-light{background:#fff;color:var(--primary-dark);}
+  .btn-light:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+  .btn svg{width:18px;height:18px;flex-shrink:0;}
+
+  /* ---------- lang toggle ---------- */
+  [data-lang-content="en"]{display:none;}
+  html[data-lang="en"] [data-lang-content="es"]{display:none;}
+  html[data-lang="en"] [data-lang-content="en"]{display:inline;}
+  html[data-lang="en"] span[data-lang-content="en"], html[data-lang="en"] div[data-lang-content="en"]{display:block;}
+  html[data-lang="es"] span[data-lang-content="es"]{display:inline;}
+  .lang-switch{
+    display:flex;background:rgba(13,43,46,.06);border-radius:100px;padding:4px;gap:2px;
+  }
+  .lang-switch button{
+    border:none;background:transparent;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;
+    font-size:12.5px;padding:7px 13px;border-radius:100px;cursor:pointer;color:var(--muted);
+  }
+  .lang-switch button.active{background:var(--primary);color:#fff;}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:20px 0;transition:all .3s ease;
+  }
+  header.scrolled{
+    padding:12px 0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+    box-shadow:var(--shadow-sm);
+  }
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .brand-mark{width:38px;height:38px;flex-shrink:0;}
+  .brand-name{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:16.5px;line-height:1.15;color:var(--ink);}
+  .brand-name small{display:block;font-weight:600;font-size:10.5px;letter-spacing:.08em;color:var(--primary);text-transform:uppercase;}
+  nav.main-nav{display:flex;align-items:center;gap:28px;}
+  nav.main-nav a{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14.5px;text-decoration:none;color:var(--ink);opacity:.8;transition:opacity .2s;}
+  nav.main-nav a:hover{opacity:1;color:var(--primary);}
+  .header-actions{display:flex;align-items:center;gap:14px;}
+  .call-pill{display:flex;align-items:center;gap:8px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;text-decoration:none;color:var(--primary-dark);}
+  .call-pill svg{width:17px;height:17px;}
+  .hamb{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .hamb span{display:block;width:24px;height:2.5px;background:var(--ink);margin:5px 0;border-radius:2px;transition:.25s;}
+  .hamb.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
+  .hamb.open span:nth-child(2){opacity:0;}
+  .hamb.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
+
+  .mobile-menu{
+    position:fixed;top:0;right:-100%;width:min(320px,84vw);height:100vh;background:#fff;
+    z-index:200;box-shadow:-10px 0 40px rgba(0,0,0,.15);transition:right .32s ease;
+    padding:100px 30px 40px;display:flex;flex-direction:column;gap:6px;
+  }
+  .mobile-menu.open{right:0;}
+  .mobile-menu a{padding:14px 0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);}
+  .menu-overlay{position:fixed;inset:0;background:rgba(13,43,46,.35);z-index:150;opacity:0;pointer-events:none;transition:opacity .3s;}
+  .menu-overlay.open{opacity:1;pointer-events:auto;}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease;}
+  .rv.in{opacity:1;transform:none;}
+  noscript .rv, noscript .rv *{opacity:1 !important;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;padding-top:calc(clamp(56px,9vw,120px) + 84px);
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(15,110,106,.14), transparent 60%),
+      linear-gradient(180deg,#f5f9fa 0%,#eef6f5 100%);
+    overflow:hidden;
+  }
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
+  .hero-copy{position:relative;z-index:2;}
+  .hero-copy h1{font-size:clamp(34px,5vw,58px);line-height:1.04;margin-bottom:20px;}
+  .hero-copy h1 em{font-style:normal;color:var(--primary);position:relative;}
+  .hero-copy .lead-text{margin-bottom:30px;}
+  .hero-cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px;}
+  .hero-trust-inline{display:flex;flex-wrap:wrap;gap:18px;}
+  .hti{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:var(--muted);}
+  .hti svg{width:19px;height:19px;color:var(--primary);flex-shrink:0;}
+
+  .hero-visual{position:relative;height:clamp(380px,44vw,520px);}
+  .hv-img-a{
+    position:absolute;top:0;right:0;width:78%;height:80%;border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow-lg);
+  }
+  .hv-img-a img{width:100%;height:100%;object-fit:cover;}
+  .hv-img-b{
+    position:absolute;bottom:0;left:0;width:52%;height:52%;border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow-lg);border:6px solid var(--bg);
+  }
+  .hv-img-b img{width:100%;height:100%;object-fit:cover;}
+  .hv-blob{position:absolute;top:10%;left:-6%;width:220px;height:220px;background:var(--accent-soft);border-radius:50%;filter:blur(2px);z-index:0;}
+  .hv-card{
+    position:absolute;left:-6%;bottom:8%;background:#fff;border-radius:var(--radius-sm);
+    box-shadow:var(--shadow-md);padding:16px 20px;display:flex;align-items:center;gap:12px;
+    z-index:3;max-width:230px;
+  }
+  .hv-card .ico{width:42px;height:42px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .hv-card .ico svg{width:22px;height:22px;color:var(--primary);}
+  .hv-card strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:var(--ink);}
+  .hv-card span{font-size:12px;color:var(--muted);}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:40px;}
+    .hero-visual{height:340px;margin-top:10px;}
+    .hv-card{left:0;bottom:-30px;}
+  }
+
+  /* ---------- trust band ---------- */
+  .trust-band{padding:34px 0;background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .trust-band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;}
+  .tb-item{display:flex;align-items:center;gap:12px;}
+  .tb-item .num{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(22px,2.6vw,30px);color:var(--primary-dark);line-height:1;}
+  .tb-item .cap{font-size:12.5px;color:var(--muted);font-weight:600;max-width:16ch;}
+  .tb-item svg{width:26px;height:26px;color:var(--accent);flex-shrink:0;}
+
+  /* ---------- servicios / selector ---------- */
+  .services-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px;}
+  .finder{
+    display:flex;flex-wrap:wrap;gap:10px;margin-bottom:38px;
+  }
+  .finder button{
+    font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13.5px;
+    padding:11px 18px;border-radius:100px;border:1.5px solid var(--line);background:#fff;
+    cursor:pointer;transition:all .2s ease;color:var(--ink);
+  }
+  .finder button:hover{border-color:var(--primary);}
+  .finder button.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 8px 20px rgba(15,110,106,.28);}
+
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .svc-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 24px;transition:all .28s ease;position:relative;overflow:hidden;
+  }
+  .svc-card::after{content:'';position:absolute;inset:0;border-radius:var(--radius);border:2px solid transparent;transition:border-color .25s;pointer-events:none;}
+  .svc-card.match{border-color:transparent;box-shadow:0 16px 36px rgba(15,110,106,.16);}
+  .svc-card.match::after{border-color:var(--primary);}
+  .svc-card.dim{opacity:.4;}
+  .svc-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);}
+  .svc-ico{width:52px;height:52px;border-radius:14px;background:var(--mint);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .svc-ico svg{width:27px;height:27px;color:var(--primary);}
+  .svc-card h3{font-size:17.5px;margin-bottom:8px;}
+  .svc-card p{font-size:14px;color:var(--muted);}
+  @media (max-width:900px){.svc-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.svc-grid{grid-template-columns:1fr;}}
+
+  /* ---------- equipo ---------- */
+  .team-section{background:var(--surface);}
+  .team-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start;}
+  .team-photo-wrap{position:relative;}
+  .team-photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/5;}
+  .team-photo img{width:100%;height:100%;object-fit:cover;}
+  .team-badge{
+    position:absolute;bottom:-18px;right:-18px;background:var(--primary);color:#fff;
+    border-radius:var(--radius-sm);padding:14px 18px;box-shadow:var(--shadow-md);
+    font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13.5px;text-align:center;
+  }
+  .doc-cards{display:flex;flex-direction:column;gap:22px;}
+  .doc-card{display:flex;gap:18px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);}
+  .doc-avatar{width:56px;height:56px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;color:var(--primary-dark);font-size:18px;}
+  .doc-card h4{font-size:16.5px;margin-bottom:4px;}
+  .doc-card .role{font-size:13px;color:var(--primary);font-weight:700;margin-bottom:8px;display:block;}
+  .doc-card p{font-size:14px;color:var(--muted);}
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;}
+  .pill{font-size:12.5px;font-weight:700;background:var(--mint);color:var(--primary-dark);padding:8px 14px;border-radius:100px;}
+  @media (max-width:850px){.team-grid{grid-template-columns:1fr;}.team-badge{position:static;margin-top:14px;display:inline-block;}}
+
+  /* ---------- galeria ---------- */
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:16px;}
+  .g-item{border-radius:var(--radius-sm);overflow:hidden;position:relative;box-shadow:var(--shadow-sm);}
+  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .g-item:hover img{transform:scale(1.06);}
+  .g-item.big{grid-column:span 2;grid-row:span 2;}
+  .g-tag{position:absolute;bottom:10px;left:10px;background:rgba(13,43,46,.55);color:#fff;font-size:10.5px;font-weight:700;padding:5px 10px;border-radius:100px;backdrop-filter:blur(4px);}
+  @media (max-width:800px){.gallery-grid{grid-template-columns:repeat(2,1fr);}.g-item.big{grid-column:span 2;grid-row:span 1;height:260px;}}
+
+  /* ---------- FAQ ---------- */
+  .faq-wrap{max-width:820px;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;gap:20px;
+    padding:22px 4px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:16.5px;color:var(--ink);
+  }
+  .faq-q .plus{width:22px;height:22px;flex-shrink:0;position:relative;}
+  .faq-q .plus::before,.faq-q .plus::after{content:'';position:absolute;background:var(--primary);border-radius:2px;transition:transform .25s;}
+  .faq-q .plus::before{width:100%;height:2.5px;top:50%;left:0;transform:translateY(-50%);}
+  .faq-q .plus::after{height:100%;width:2.5px;left:50%;top:0;transform:translateX(-50%);}
+  .faq-item.open .plus::after{transform:translateX(-50%) rotate(90deg);opacity:0;}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{padding:0 4px 22px;color:var(--muted);font-size:15px;max-width:65ch;}
+
+  /* ---------- ubicacion ---------- */
+  .location-section .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:stretch;}
+  .loc-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:flex;flex-direction:column;gap:20px;}
+  .loc-row{display:flex;gap:14px;align-items:flex-start;}
+  .loc-row svg{width:22px;height:22px;color:var(--primary);flex-shrink:0;margin-top:2px;}
+  .loc-row strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;margin-bottom:3px;}
+  .loc-row span, .loc-row div{font-size:14px;color:var(--muted);}
+  .hours-table{width:100%;font-size:14px;border-collapse:collapse;}
+  .hours-table td{padding:6px 0;color:var(--muted);}
+  .hours-table td:last-child{text-align:right;font-weight:600;color:var(--ink);}
+  .map-embed{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md);min-height:320px;border:1px solid var(--line);}
+  .map-embed iframe{width:100%;height:100%;min-height:320px;border:0;display:block;}
+  @media (max-width:850px){.location-section .wrap{grid-template-columns:1fr;}}
+
+  /* ---------- CTA final ---------- */
+  .cta-final{
+    background:linear-gradient(135deg,var(--primary-dark),var(--primary));
+    color:#fff;text-align:center;position:relative;overflow:hidden;
+  }
+  .cta-final::before{content:'';position:absolute;inset:0;background:radial-gradient(600px 300px at 20% 0%, rgba(255,255,255,.12), transparent 60%);}
+  .cta-final h2{color:#fff;font-size:clamp(28px,4vw,42px);margin-bottom:14px;}
+  .cta-final p{color:rgba(255,255,255,.82);max-width:56ch;margin:0 auto 32px;font-size:16.5px;}
+  .cta-final .hero-cta-row{justify-content:center;}
+  .cta-final .btn-outline{border-color:rgba(255,255,255,.4);color:#fff;}
+  .cta-final .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08);}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 110px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:36px;}
+  .footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .footer-brand .brand-name{color:#fff;}
+  .footer-brand .brand-name small{color:var(--accent);}
+  footer h5{font-family:'Plus Jakarta Sans',sans-serif;color:#fff;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;}
+  footer a{text-decoration:none;color:rgba(255,255,255,.7);font-size:14px;}
+  footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;}
+  .footer-socials{display:flex;gap:12px;margin-top:16px;}
+  .footer-socials a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:background .2s;}
+  .footer-socials a:hover{background:var(--primary);}
+  .footer-socials svg{width:17px;height:17px;color:#fff;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:12.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;}
+  @media (max-width:800px){.footer-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:520px){.footer-grid{grid-template-columns:1fr;}}
+
+  /* ---------- sticky mobile cta ---------- */
+  .sticky-cta{
+    display:none;position:fixed;bottom:0;left:0;right:0;z-index:120;background:#fff;
+    box-shadow:0 -8px 24px rgba(0,0,0,.12);padding:12px 16px;gap:10px;
+  }
+  .sticky-cta a{flex:1;text-align:center;padding:13px 10px;}
+  @media (max-width:760px){
+    .sticky-cta{display:flex;}
+    nav.main-nav{display:none;}
+    .header-actions .call-pill{display:none;}
+    .hamb{display:block;}
+    body{padding-bottom:74px;}
+  }
+  @media (min-width:761px){.mobile-menu,.menu-overlay{display:none;}}
+
+  /* form (used in appointment CTA link — actually kept simple: contact via phone/email) */
+  .stat-counter{font-variant-numeric:tabular-nums;}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="siteHeader">
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="24" cy="24" r="24" fill="#0F6E6A"/>
+        <path d="M24 14c-3.2 0-4.6 1.7-6.3 1.7-1.9 0-3.7-1.7-6-1.5-3 .3-4.9 2.6-5.6 5.4-1.4 5.7 1.7 14.9 4.6 17.8 1.4 1.4 2.9 2.9 4.9 2.8 1.9-.1 2.6-1.2 4.9-1.2s2.9 1.2 4.9 1.1c2-.1 3.3-1.5 4.6-2.9 1.5-1.6 2.1-3.1 2.1-3.2-.1 0-4-1.5-4-6.1 0-3.9 3.1-5.7 3.3-5.9-1.8-2.6-4.6-2.9-5.6-3-1.9-.2-3.5 1-5.8 1z" fill="none"/>
+        <text x="24" y="30" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="20" fill="#fff">U</text>
+      </svg>
+      <span class="brand-name">Universal Dental<small data-lang-content="es">Clinic · Miami</small><small data-lang-content="en">Clinic · Miami</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="#servicios" data-lang-content="es">Servicios</a>
+      <a href="#servicios" data-lang-content="en">Services</a>
+      <a href="#equipo" data-lang-content="es">Equipo</a>
+      <a href="#equipo" data-lang-content="en">Team</a>
+      <a href="#galeria" data-lang-content="es">Sonrisas</a>
+      <a href="#galeria" data-lang-content="en">Smiles</a>
+      <a href="#faq" data-lang-content="es">Preguntas</a>
+      <a href="#faq" data-lang-content="en">FAQ</a>
+      <a href="#ubicacion" data-lang-content="es">Ubicación</a>
+      <a href="#ubicacion" data-lang-content="en">Location</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set-lang="es" class="active">ES</button>
+        <button type="button" data-set-lang="en">EN</button>
+      </div>
+      <a class="call-pill" href="tel:+13053267159">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        305-326-7159
+      </a>
+      <a class="btn btn-primary" href="#ubicacion" data-lang-content="es">Agendar cita</a>
+      <a class="btn btn-primary" href="#ubicacion" data-lang-content="en">Book visit</a>
+      <button class="hamb" id="hambBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+  <a href="#servicios" data-lang-content="es">Servicios</a><a href="#servicios" data-lang-content="en">Services</a>
+  <a href="#equipo" data-lang-content="es">Equipo</a><a href="#equipo" data-lang-content="en">Team</a>
+  <a href="#galeria" data-lang-content="es">Sonrisas</a><a href="#galeria" data-lang-content="en">Smiles</a>
+  <a href="#faq" data-lang-content="es">Preguntas</a><a href="#faq" data-lang-content="en">FAQ</a>
+  <a href="#ubicacion" data-lang-content="es">Ubicación y horarios</a><a href="#ubicacion" data-lang-content="en">Location &amp; hours</a>
+  <a href="tel:+13053267159" style="color:var(--primary)">📞 305-326-7159</a>
+</nav>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy rv">
+      <p class="eyebrow" data-lang-content="es">Odontología general · Miami, FL</p>
+      <p class="eyebrow" data-lang-content="en">General dentistry · Miami, FL</p>
+      <h1 data-lang-content="es">Un <em>nuevo comienzo</em> para tu sonrisa, cerca de casa.</h1>
+      <h1 data-lang-content="en">A <em>fresh start</em> for your smile, close to home.</h1>
+      <p class="lead-text" data-lang-content="es">En Universal Dental Clinic te atendemos en español e inglés, con cuidado directo y sin vueltas — desde una limpieza de rutina hasta esa muela que ya no aguanta más.</p>
+      <p class="lead-text" data-lang-content="en">At Universal Dental Clinic, we treat you in English and Spanish, with straightforward care — from a routine cleaning to that tooth that just can't wait any longer.</p>
+      <div class="hero-cta-row">
+        <a href="tel:+13053267159" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span data-lang-content="es">Llamar ahora</span><span data-lang-content="en">Call now</span>
+        </a>
+        <a href="#ubicacion" class="btn btn-outline">
+          <span data-lang-content="es">Ver ubicación</span><span data-lang-content="en">See location</span>
+        </a>
+      </div>
+      <div class="hero-trust-inline">
+        <div class="hti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 4 6-4M4 6h16v12H4z"/></svg><span data-lang-content="es">Español &amp; English</span><span data-lang-content="en">Spanish &amp; English</span></div>
+        <div class="hti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-lang-content="es">432 NW 12th Ave, Miami</span><span data-lang-content="en">432 NW 12th Ave, Miami</span></div>
+      </div>
+    </div>
+    <div class="hero-visual rv">
+      <div class="hv-blob" aria-hidden="true"></div>
+      <div class="hv-img-a">
+        <!-- REEMPLAZAR: foto real del consultorio/personal -->
+        <img src="images/hero-detail.webp" alt="Dentista explicando un tratamiento sobre un modelo dental" loading="eager">
+      </div>
+      <div class="hv-img-b">
+        <!-- REEMPLAZAR: foto real del equipo -->
+        <img src="images/hero-main.webp" alt="Profesional dental sosteniendo un modelo de dentadura" loading="eager">
+      </div>
+      <div class="hv-card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div>
+          <strong data-lang-content="es">Llamá y te atendemos</strong>
+          <strong data-lang-content="en">Call and we'll help</strong>
+          <span>(305) 326-7159</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST BAND ============ -->
+<section class="trust-band rv">
+  <div class="wrap">
+    <div class="tb-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 4 6-4M4 6h16v12H4z"/></svg>
+      <div><span class="cap" data-lang-content="es">Atención en</span><span class="cap" data-lang-content="en">Care in</span><div class="num" style="font-size:17px">ES / EN</div></div>
+    </div>
+    <div class="tb-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <div><span class="cap" data-lang-content="es">Ubicados en</span><span class="cap" data-lang-content="en">Located in</span><div class="num" style="font-size:17px">Miami, FL 33125</div></div>
+    </div>
+    <div class="tb-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <div><span class="num stat-counter" data-count="24">0</span><span class="cap" data-lang-content="es"> pacientes reseñaron su visita</span><span class="cap" data-lang-content="en"> patients reviewed their visit</span></div>
+    </div>
+    <div class="tb-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <div><span class="cap" data-lang-content="es">Turnos de</span><span class="cap" data-lang-content="en">Appointments</span><div class="num" style="font-size:17px" data-lang-content="es">lunes a sábado</div><div class="num" style="font-size:17px" data-lang-content="en">Mon–Sat</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS + SELECTOR (SECCIÓN FIRMA) ============ -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="services-head rv">
+      <div>
+        <p class="eyebrow" data-lang-content="es">Cómo te ayudamos</p>
+        <p class="eyebrow" data-lang-content="en">How we can help</p>
+        <h2 class="h-title" data-lang-content="es">¿Qué te trae por acá hoy?</h2>
+        <h2 class="h-title" data-lang-content="en">What brings you in today?</h2>
+      </div>
+      <p class="lead-text" data-lang-content="es">Tocá una opción y te mostramos el servicio que necesitás — sin vueltas.</p>
+      <p class="lead-text" data-lang-content="en">Tap an option and we'll show you exactly what you need — no runaround.</p>
+    </div>
+
+    <div class="finder rv" id="finderBtns" role="group" aria-label="Filtro de servicios">
+      <button type="button" data-filter="all" class="active" data-lang-content="es">Todo</button>
+      <button type="button" data-filter="all" class="active" data-lang-content="en">All</button>
+      <button type="button" data-filter="dolor" data-lang-content="es">Me duele una muela</button>
+      <button type="button" data-filter="dolor" data-lang-content="en">A tooth hurts</button>
+      <button type="button" data-filter="estetica" data-lang-content="es">Quiero blanquear</button>
+      <button type="button" data-filter="estetica" data-lang-content="en">I want to whiten</button>
+      <button type="button" data-filter="rutina" data-lang-content="es">Limpieza de rutina</button>
+      <button type="button" data-filter="rutina" data-lang-content="en">Routine cleaning</button>
+      <button type="button" data-filter="urgencia" data-lang-content="es">Es una urgencia</button>
+      <button type="button" data-filter="urgencia" data-lang-content="en">It's urgent</button>
+    </div>
+
+    <div class="svc-grid rv" id="svcGrid">
+      <div class="svc-card" data-tags="rutina">
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a9 9 0 1 0 9 9"/><path d="M12 2v9l6 3"/></svg></div>
+        <h3 data-lang-content="es">Limpieza dental</h3><h3 data-lang-content="en">Dental cleaning</h3>
+        <p data-lang-content="es">Control y limpieza profesional para mantener tu boca sana.</p>
+        <p data-lang-content="en">Professional checkup and cleaning to keep your mouth healthy.</p>
+      </div>
+      <div class="svc-card" data-tags="dolor urgencia">
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6 7-13a7 7 0 0 0-14 0c0 7 7 13 7 13z"/></svg></div>
+        <h3 data-lang-content="es">Empastes y rellenos</h3><h3 data-lang-content="en">Fillings</h3>
+        <p data-lang-content="es">Tratamos caries antes de que se conviertan en un problema mayor.</p>
+        <p data-lang-content="en">We treat cavities before they turn into a bigger problem.</p>
+      </div>
+      <div class="svc-card" data-tags="dolor urgencia">
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3 data-lang-content="es">Endodoncia</h3><h3 data-lang-content="en">Root canal therapy</h3>
+        <p data-lang-content="es">Salvamos el diente y calmamos el dolor de raíz, sin demoras.</p>
+        <p data-lang-content="en">We save the tooth and stop the pain at the root, without delay.</p>
+      </div>
+      <div class="svc-card" data-tags="estetica">
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M6 3h12l-1 8a5 5 0 0 1-10 0L6 3z"/></svg></div>
+        <h3 data-lang-content="es">Blanqueamiento</h3><h3 data-lang-content="en">Teeth whitening</h3>
+        <p data-lang-content="es">Para esas fotos en las que ya no te tapás la boca al sonreír.</p>
+        <p data-lang-content="en">For the photos where you finally stop covering your smile.</p>
+      </div>
+      <div class="svc-card" data-tags="estetica rutina">
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 9h.01M9 15c1 1 5 1 6 0"/></svg></div>
+        <h3 data-lang-content="es">Ortodoncia</h3><h3 data-lang-content="en">Orthodontics</h3>
+        <p data-lang-content="es">Opciones para alinear tu sonrisa a tu ritmo, para toda la familia.</p>
+        <p data-lang-content="en">Options to straighten your smile at your pace, for the whole family.</p>
+      </div>
+      <div class="svc-card" data-tags="dolor urgencia">
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg></div>
+        <h3 data-lang-content="es">Extracciones</h3><h3 data-lang-content="en">Extractions</h3>
+        <p data-lang-content="es">Cuando un diente ya no tiene solución, lo resolvemos con cuidado.</p>
+        <p data-lang-content="en">When a tooth is beyond saving, we handle it with care.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EQUIPO ============ -->
+<section id="equipo" class="team-section">
+  <div class="wrap">
+    <div class="team-grid">
+      <div class="team-photo-wrap rv">
+        <div class="team-photo">
+          <!-- REEMPLAZAR: foto real de la Dra. Fleitas Perdomo o del consultorio -->
+          <img src="images/hero-detail.webp" alt="Profesional del equipo de Universal Dental Clinic" loading="lazy">
+        </div>
+        <div class="team-badge" data-lang-content="es">Atención directa<br>con el equipo</div>
+        <div class="team-badge" data-lang-content="en">Direct care<br>from our team</div>
+      </div>
+      <div class="rv">
+        <p class="eyebrow" data-lang-content="es">Conocé a tu equipo dental</p>
+        <p class="eyebrow" data-lang-content="en">Meet your dental team</p>
+        <h2 class="h-title" style="margin-bottom:26px" data-lang-content="es">Dos profesionales, un mismo consultorio.</h2>
+        <h2 class="h-title" style="margin-bottom:26px" data-lang-content="en">Two professionals, one practice.</h2>
+        <div class="doc-cards">
+          <div class="doc-card">
+            <div class="doc-avatar">MB</div>
+            <div>
+              <h4>Dr. M. Beydoun</h4>
+              <span class="role" data-lang-content="es">Odontología general</span>
+              <span class="role" data-lang-content="en">General Dentistry</span>
+              <p data-lang-content="es">Parte del equipo que atiende Universal Dental Clinic sobre NW 12th Ave, en el corazón de Miami.</p>
+              <p data-lang-content="en">Part of the team behind Universal Dental Clinic on NW 12th Ave, in the heart of Miami.</p>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-avatar">YF</div>
+            <div>
+              <h4>Dr. Y. Fleitas Perdomo</h4>
+              <span class="role" data-lang-content="es">Odontología general</span>
+              <span class="role" data-lang-content="en">General Dentistry</span>
+              <p data-lang-content="es">Atiende a pacientes en español e inglés, con foco en explicar cada tratamiento con claridad.</p>
+              <p data-lang-content="en">Sees patients in Spanish and English, focused on explaining every treatment clearly.</p>
+            </div>
+          </div>
+        </div>
+        <div class="pill-row">
+          <span class="pill" data-lang-content="es">Bilingüe ES/EN</span><span class="pill" data-lang-content="en">Bilingual ES/EN</span>
+          <span class="pill" data-lang-content="es">Práctica familiar</span><span class="pill" data-lang-content="en">Family practice</span>
+          <span class="pill" data-lang-content="es">432 NW 12th Ave</span><span class="pill" data-lang-content="en">432 NW 12th Ave</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section id="galeria">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:36px">
+      <p class="eyebrow" data-lang-content="es">Nuestro consultorio</p>
+      <p class="eyebrow" data-lang-content="en">Our practice</p>
+      <h2 class="h-title" data-lang-content="es">Un espacio pensado para vos.</h2>
+      <h2 class="h-title" data-lang-content="en">A space designed for you.</h2>
+    </div>
+    <div class="gallery-grid rv">
+      <div class="g-item big">
+        <!-- REEMPLAZAR: foto real del consultorio -->
+        <img src="images/hero-main.webp" alt="Atención dental de cerca" loading="lazy">
+        <span class="g-tag" data-lang-content="es">Foto de referencia</span><span class="g-tag" data-lang-content="en">Reference photo</span>
+      </div>
+      <div class="g-item">
+        <!-- REEMPLAZAR: caso real antes/después -->
+        <img src="images/before-after.webp" alt="Antes y después de un blanqueamiento" loading="lazy">
+        <span class="g-tag" data-lang-content="es">Placeholder</span><span class="g-tag" data-lang-content="en">Placeholder</span>
+      </div>
+      <div class="g-item">
+        <!-- REEMPLAZAR: foto real del equipo trabajando -->
+        <img src="images/hero-detail.webp" alt="Profesional explicando un tratamiento" loading="lazy">
+        <span class="g-tag" data-lang-content="es">Placeholder</span><span class="g-tag" data-lang-content="en">Placeholder</span>
+      </div>
+      <div class="g-item">
+        <!-- REEMPLAZAR: foto real de sala de espera / familias -->
+        <img src="images/team-fun.png" alt="Ilustración de cuidado dental familiar" loading="lazy">
+        <span class="g-tag" data-lang-content="es">Placeholder</span><span class="g-tag" data-lang-content="en">Placeholder</span>
+      </div>
+      <div class="g-item">
+        <!-- Gráfico decorativo de marca — reemplazar si se desea una foto real en su lugar -->
+        <img src="images/tech-tooth.jpg" alt="Ilustración digital de un diente" loading="lazy">
+        <span class="g-tag" data-lang-content="es">Placeholder</span><span class="g-tag" data-lang-content="en">Placeholder</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:20px">
+      <p class="eyebrow" data-lang-content="es">Antes de venir</p>
+      <p class="eyebrow" data-lang-content="en">Before you come in</p>
+      <h2 class="h-title" data-lang-content="es">Preguntas frecuentes, respuestas directas.</h2>
+      <h2 class="h-title" data-lang-content="en">Honest answers to common questions.</h2>
+    </div>
+    <div class="faq-wrap rv" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q"><span data-lang-content="es">¿Atienden en español?</span><span data-lang-content="en">Do you see patients in Spanish?</span><span class="plus"></span></button>
+        <div class="faq-a"><p data-lang-content="es">Sí, todo el equipo atiende en español e inglés — vas a poder explicar exactamente lo que sentís, sin traducir nada.</p><p data-lang-content="en">Yes, our whole team speaks Spanish and English — you'll be able to explain exactly what you're feeling, no translating needed.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-lang-content="es">¿Qué pasa si tengo dolor y necesito verlos ya?</span><span data-lang-content="en">What if I'm in pain and need to be seen right away?</span><span class="plus"></span></button>
+        <div class="faq-a"><p data-lang-content="es">Llamanos al (305) 326-7159 y contanos qué sentís — hacemos lo posible por acomodarte lo antes posible.</p><p data-lang-content="en">Call us at (305) 326-7159 and tell us what's going on — we'll do our best to get you in as soon as possible.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-lang-content="es">¿Cuánto cuesta una consulta?</span><span data-lang-content="en">How much does a visit cost?</span><span class="plus"></span></button>
+        <div class="faq-a"><p data-lang-content="es">Depende del tratamiento — llamanos y te damos un costo claro antes de agendar, sin sorpresas.</p><p data-lang-content="en">It depends on the treatment — call us and we'll give you a clear cost before you book, no surprises.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-lang-content="es">¿Tienen estacionamiento?</span><span data-lang-content="en">Is there parking?</span><span class="plus"></span></button>
+        <div class="faq-a"><p data-lang-content="es">Estamos sobre NW 12th Ave — contanos por teléfono y te orientamos para llegar fácil.</p><p data-lang-content="en">We're on NW 12th Ave — give us a call and we'll help you find the easiest way in.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-lang-content="es">¿Puedo traer a toda la familia?</span><span data-lang-content="en">Can I bring my whole family?</span><span class="plus"></span></button>
+        <div class="faq-a"><p data-lang-content="es">Sí — atendemos pacientes adultos y también coordinamos turnos para más de un integrante de la familia el mismo día.</p><p data-lang-content="en">Yes — we see adult patients and can also coordinate same-day visits for more than one family member.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UBICACION ============ -->
+<section id="ubicacion" class="location-section">
+  <div class="wrap">
+    <div class="loc-card rv">
+      <div>
+        <p class="eyebrow" data-lang-content="es">Visitanos</p>
+        <p class="eyebrow" data-lang-content="en">Visit us</p>
+        <h2 class="h-title" style="font-size:clamp(24px,3vw,32px)" data-lang-content="es">Te esperamos en Miami.</h2>
+        <h2 class="h-title" style="font-size:clamp(24px,3vw,32px)" data-lang-content="en">We're waiting for you in Miami.</h2>
+      </div>
+      <div class="loc-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <div><strong data-lang-content="es">Dirección</strong><strong data-lang-content="en">Address</strong><span>432 NW 12th Ave, Miami, FL 33125</span></div>
+      </div>
+      <div class="loc-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <div><strong data-lang-content="es">Teléfono</strong><strong data-lang-content="en">Phone</strong><span><a href="tel:+13053267159">(305) 326-7159</a></span></div>
+      </div>
+      <div class="loc-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+        <div><strong>Email</strong><span><a href="mailto:universaldental2011@hotmail.com">universaldental2011@hotmail.com</a></span></div>
+      </div>
+      <!-- REEMPLAZAR / PRODUCCIÓN: confirmar horario real con la clínica -->
+      <div>
+        <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;display:block;margin-bottom:10px" data-lang-content="es">Horario (a confirmar)</strong>
+        <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;display:block;margin-bottom:10px" data-lang-content="en">Hours (to confirm)</strong>
+        <table class="hours-table">
+          <tr><td data-lang-content="es">Lun – Vie</td><td data-lang-content="en">Mon – Fri</td><td>9:00 AM – 6:00 PM</td></tr>
+          <tr><td data-lang-content="es">Sábado</td><td data-lang-content="en">Saturday</td><td>9:00 AM – 1:00 PM</td></tr>
+          <tr><td data-lang-content="es">Domingo</td><td data-lang-content="en">Sunday</td><td data-lang-content="es">Cerrado</td><td data-lang-content="en">Closed</td></tr>
+        </table>
+      </div>
+      <a href="tel:+13053267159" class="btn btn-primary" style="width:100%">
+        <span data-lang-content="es">Llamar para agendar</span><span data-lang-content="en">Call to book</span>
+      </a>
+    </div>
+    <div class="map-embed rv">
+      <!-- REEMPLAZAR / PRODUCCIÓN: confirmar que el embed cargue correctamente en GitHub Pages (puede fallar en navegadores con bloqueo de terceros) -->
+      <iframe
+        src="https://www.google.com/maps?q=432+NW+12th+Ave,+Miami,+FL+33125&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Mapa: 432 NW 12th Ave, Miami, FL 33125">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="cta-final">
+  <div class="wrap rv">
+    <h2 data-lang-content="es">¿Listo para tu próxima visita?</h2>
+    <h2 data-lang-content="en">Ready for your next visit?</h2>
+    <p data-lang-content="es">Un llamado alcanza para empezar. Te atendemos en español e inglés, sobre NW 12th Ave.</p>
+    <p data-lang-content="en">One call is all it takes. We'll see you in English or Spanish, right on NW 12th Ave.</p>
+    <div class="hero-cta-row">
+      <a href="tel:+13053267159" class="btn btn-light">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (305) 326-7159
+      </a>
+      <a href="mailto:universaldental2011@hotmail.com" class="btn btn-outline" data-lang-content="es">Escribinos</a>
+      <a href="mailto:universaldental2011@hotmail.com" class="btn btn-outline" data-lang-content="en">Email us</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg class="brand-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="24" cy="24" r="24" fill="#0F6E6A"/>
+            <text x="24" y="30" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="20" fill="#fff">U</text>
+          </svg>
+          <span class="brand-name">Universal Dental<small data-lang-content="es">Clinic · Miami</small><small data-lang-content="en">Clinic · Miami</small></span>
+        </div>
+        <p style="max-width:32ch;font-size:14px" data-lang-content="es">Odontología general y familiar en el corazón de Miami. Te atendemos en español e inglés.</p>
+        <p style="max-width:32ch;font-size:14px" data-lang-content="en">General and family dentistry in the heart of Miami. We see you in English and Spanish.</p>
+        <div class="footer-socials">
+          <!-- Perfil real de Facebook de la clínica -->
+          <a href="https://www.facebook.com/UniversalDentalMiami/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h5 data-lang-content="es">Enlaces</h5><h5 data-lang-content="en">Links</h5>
+        <ul>
+          <li><a href="#servicios" data-lang-content="es">Servicios</a><a href="#servicios" data-lang-content="en">Services</a></li>
+          <li><a href="#equipo" data-lang-content="es">Equipo</a><a href="#equipo" data-lang-content="en">Team</a></li>
+          <li><a href="#faq" data-lang-content="es">Preguntas frecuentes</a><a href="#faq" data-lang-content="en">FAQ</a></li>
+          <li><a href="#ubicacion" data-lang-content="es">Ubicación</a><a href="#ubicacion" data-lang-content="en">Location</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-lang-content="es">Contacto</h5><h5 data-lang-content="en">Contact</h5>
+        <ul>
+          <li><a href="tel:+13053267159">(305) 326-7159</a></li>
+          <li><a href="mailto:universaldental2011@hotmail.com">universaldental2011@hotmail.com</a></li>
+          <li><span>432 NW 12th Ave, Miami, FL 33125</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Universal Dental Clinic. <span data-lang-content="es">Todos los derechos reservados.</span><span data-lang-content="en">All rights reserved.</span></span>
+      <span data-lang-content="es">Sitio de demostración.</span><span data-lang-content="en">Demo website.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ STICKY MOBILE CTA ============ -->
+<div class="sticky-cta">
+  <a href="tel:+13053267159" class="btn btn-outline" style="flex:1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span data-lang-content="es">Llamar</span><span data-lang-content="en">Call</span>
+  </a>
+  <a href="#ubicacion" class="btn btn-primary" style="flex:1">
+    <span data-lang-content="es">Agendar</span><span data-lang-content="en">Book</span>
+  </a>
+</div>
+
+<noscript><style>.rv{opacity:1!important;transform:none!important;}</style></noscript>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- year ---------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- lang toggle ---------- */
+  var langBtns = document.querySelectorAll('[data-set-lang]');
+  function setLang(lang){
+    document.documentElement.setAttribute('data-lang', lang);
+    langBtns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-set-lang') === lang); });
+  }
+  langBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-set-lang')); });
+  });
+
+  /* ---------- header scroll state ---------- */
+  var header = document.getElementById('siteHeader');
+  function onScroll(){
+    if(window.scrollY > 30){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- mobile menu ---------- */
+  var hamb = document.getElementById('hambBtn');
+  var menu = document.getElementById('mobileMenu');
+  var overlay = document.getElementById('menuOverlay');
+  function closeMenu(){
+    hamb.classList.remove('open'); hamb.setAttribute('aria-expanded','false');
+    menu.classList.remove('open'); overlay.classList.remove('open');
+  }
+  hamb.addEventListener('click', function(){
+    var isOpen = menu.classList.toggle('open');
+    overlay.classList.toggle('open', isOpen);
+    hamb.classList.toggle('open', isOpen);
+    hamb.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  overlay.addEventListener('click', closeMenu);
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  /* ---------- scroll reveal ---------- */
+  var revealEls = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+  setTimeout(function(){ revealEls.forEach(function(el){ el.classList.add('in'); }); }, 2500);
+
+  /* ---------- animated counters ---------- */
+  var counters = document.querySelectorAll('.stat-counter');
+  function animateCounter(el){
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    var start = 0, duration = 1200, startTime = null;
+    function step(ts){
+      if(!startTime) startTime = ts;
+      var progress = Math.min((ts - startTime) / duration, 1);
+      el.textContent = Math.floor(progress * (target - start) + start);
+      if(progress < 1){ requestAnimationFrame(step); } else { el.textContent = target; }
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window && counters.length){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ animateCounter(entry.target); cio.unobserve(entry.target); }
+      });
+    }, {threshold:0.5});
+    counters.forEach(function(el){ cio.observe(el); });
+  }
+  setTimeout(function(){
+    counters.forEach(function(el){
+      if(el.textContent === '0'){ el.textContent = el.getAttribute('data-count'); }
+    });
+  }, 2600);
+
+  /* ---------- services finder ---------- */
+  var finderBtns = document.querySelectorAll('#finderBtns button');
+  var svcCards = document.querySelectorAll('#svcGrid .svc-card');
+  finderBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var filter = btn.getAttribute('data-filter');
+      finderBtns.forEach(function(b){
+        if(b.getAttribute('data-filter') === filter){ b.classList.add('active'); }
+        else { b.classList.remove('active'); }
+      });
+      svcCards.forEach(function(card){
+        var tags = (card.getAttribute('data-tags') || '').split(' ');
+        if(filter === 'all'){
+          card.classList.remove('match','dim');
+        } else if(tags.indexOf(filter) !== -1){
+          card.classList.add('match'); card.classList.remove('dim');
+        } else {
+          card.classList.add('dim'); card.classList.remove('match');
+        }
+      });
+    });
+  });
+
+  /* ---------- FAQ accordion ---------- */
+  var faqPairs = [];
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    faqPairs.push({item:item, a:a});
+    q.addEventListener('click', function(){
+      var willOpen = !item.classList.contains('open');
+      faqPairs.forEach(function(pair){
+        pair.item.classList.remove('open');
+        pair.a.style.maxHeight = null;
+      });
+      if(willOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
